@@ -49,13 +49,13 @@
 curl -LO https://raw.githubusercontent.com/RemonNotMeron/sikarugir-ue-video-fix/main/sikarugir_ue_video_fix.py
 ```
 
-3. 指定你的 Sikarugir `.app` 容器並執行 `apply`（小技巧：在終端機輸入 `python3 sikarugir_ue_video_fix.py apply ` 後，直接把 Finder 裡的 `.app` 拖進終端機視窗再按 Enter 即可）：
+3. 執行 `apply`（會自動偵測 `~/Applications/Sikarugir/` 內的單一容器）：
 
 ```bash
-python3 sikarugir_ue_video_fix.py apply ~/Applications/Sikarugir/YourWrapper.app
+python3 sikarugir_ue_video_fix.py apply
 ```
 
-> 若 `~/Applications/Sikarugir/` 內只有單一容器，可省略路徑直接執行 `python3 sikarugir_ue_video_fix.py apply`。若存在多個容器，腳本會列出清單供你複製貼上。
+<sub>若 <code>~/Applications/Sikarugir/</code> 內有多個容器（或容器放在其他位置），腳本會列出清單，請改為傳入確切路徑：<code>python3 sikarugir_ue_video_fix.py apply ~/Applications/Sikarugir/YourWrapper.app</code>（或在輸入 <code>apply </code> 後把 Finder 的 <code>.app</code> 拖進終端機）。</sub>
 
 4. 重新開啟容器並啟動遊戲（*PUKEY GODDESS SHOT TRICK* 在 DXMT 下於 Steam 啟動選項填入 `-d3d11` 即可）。
 
@@ -63,9 +63,11 @@ python3 sikarugir_ue_video_fix.py apply ~/Applications/Sikarugir/YourWrapper.app
 
 | 目的 | 指令 |
 | --- | --- |
-| 還原／恢復原始 `winegstreamer.dll` | `python3 sikarugir_ue_video_fix.py revert ~/Applications/Sikarugir/YourWrapper.app` |
-| 檢查容器目前的修補狀態 | `python3 sikarugir_ue_video_fix.py status ~/Applications/Sikarugir/YourWrapper.app` |
-| 預覽修改項目而不實際寫入檔案 | `python3 sikarugir_ue_video_fix.py apply --dry-run ~/Applications/Sikarugir/YourWrapper.app` |
+| 還原／恢復原始 `winegstreamer.dll` | `python3 sikarugir_ue_video_fix.py revert` |
+| 檢查容器目前的修補狀態 | `python3 sikarugir_ue_video_fix.py status` |
+| 預覽修改項目而不實際寫入檔案 | `python3 sikarugir_ue_video_fix.py apply --dry-run` |
+
+<sub>若你有多個容器，請在以上指令後方加上該容器的 <code>.app</code> 路徑。</sub>
 
 ## 注意事項
 

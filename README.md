@@ -49,23 +49,25 @@ In Unreal Engine 4/5 games that play video or animated backgrounds through **Ele
 curl -LO https://raw.githubusercontent.com/RemonNotMeron/sikarugir-ue-video-fix/main/sikarugir_ue_video_fix.py
 ```
 
-3. Run `apply` with your Sikarugir `.app` wrapper (tip: type `python3 sikarugir_ue_video_fix.py apply `, then drag your `.app` from Finder into Terminal and press Enter):
+3. Run `apply` (automatically finds your wrapper in `~/Applications/Sikarugir/`):
 
 ```bash
-python3 sikarugir_ue_video_fix.py apply ~/Applications/Sikarugir/YourWrapper.app
+python3 sikarugir_ue_video_fix.py apply
 ```
 
-> If `~/Applications/Sikarugir/` only contains a single wrapper, you can omit the path and run `python3 sikarugir_ue_video_fix.py apply`. If multiple wrappers exist, the script lists them so you can copy the one you want.
+<sub>Have multiple wrappers in <code>~/Applications/Sikarugir/</code> (or stored elsewhere)? The script will list them — pass the exact path instead: <code>python3 sikarugir_ue_video_fix.py apply ~/Applications/Sikarugir/YourWrapper.app</code> (or drag your <code>.app</code> from Finder into Terminal after <code>apply </code>).</sub>
 
 4. Reopen your wrapper and launch the game (for *PUKEY GODDESS SHOT TRICK* under DXMT, set Steam launch option `-d3d11`).
 
 ### Other commands (optional)
 
-| Goal                                        | Command                                                                                      |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Undo / restore original `winegstreamer.dll` | `python3 sikarugir_ue_video_fix.py revert ~/Applications/Sikarugir/YourWrapper.app`          |
-| Check whether a wrapper is patched          | `python3 sikarugir_ue_video_fix.py status ~/Applications/Sikarugir/YourWrapper.app`          |
-| Preview changes without modifying files     | `python3 sikarugir_ue_video_fix.py apply --dry-run ~/Applications/Sikarugir/YourWrapper.app` |
+| Goal                                        | Command                                             |
+| ------------------------------------------- | --------------------------------------------------- |
+| Undo / restore original `winegstreamer.dll` | `python3 sikarugir_ue_video_fix.py revert`          |
+| Check whether a wrapper is patched          | `python3 sikarugir_ue_video_fix.py status`          |
+| Preview changes without modifying files     | `python3 sikarugir_ue_video_fix.py apply --dry-run` |
+
+<sub>Append your wrapper <code>.app</code> path to any command above if you have multiple wrappers.</sub>
 
 ## Caveats
 
