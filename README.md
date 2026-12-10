@@ -2,7 +2,21 @@
 
 Reversible fix for Unreal Engine 4/5 **ElectraPlayer** black/green videos and softlocks in [Sikarugir](https://github.com/Sikarugir-App/Sikarugir) Wine wrappers on Apple Silicon Macs — without needing CrossOver or NotProton.
 
-Tested in-game on **PUKEY GODDESS SHOT TRICK **(`WS12WineSikarugir10.0_6`, DXMT).
+## What problem it solves
+
+In Unreal Engine 4/5 games that play video or animated backgrounds through **ElectraPlayer**, macOS Wine wrappers commonly hit one of these failures:
+
+- In-game videos and video-based backgrounds render as solid black (DXMT) or solid green (DXVK), sometimes with missing audio.
+- Scenes waiting on video playback softlock or crash inside `winegstreamer` / `mfplat`.
+- Existing community guides rely on CrossOver + NotProton + MacGameFix (`40-unreal-video.conf`); this tool applies the same underlying `winegstreamer.dll` fix directly to a free Sikarugir wrapper.
+
+## Tested environment
+
+- **macOS:** 15.8 (build `24H23`), Apple Silicon
+- **Sikarugir Wrapper:** `1.0.27` (Template `1.0.11`)
+- **Wine Engine:** `WS12WineSikarugir10.0_6` (`wine sikarugir 10.0 (revision 6)`)
+- **Renderer:** DXMT (`v0.80-244-g7c8dee1`)
+- **Game:** **PUKEY GODDESS SHOT TRICK** (Steam launch option `-d3d11`)
 
 ## How it works
 
@@ -16,7 +30,7 @@ This tool implements the same underlying fix as MacGameFix/NotProton's `40-unrea
 4. If a binary ever contains CrossOver's `Skipping NV12 output format` macOS check, flips its branch (`75` → `eb`) automatically; skips cleanly on Sikarugir builds where `NV12` is already exposed.
 5. Recomputes the PE Optional Header `CheckSum`, writes atomically, and preserves `.orig` backups for one-command revert.
 
-Because it anchors on the Media Foundation GUIDs rather than fixed surrounding byte signatures, it works across both Wine 10 (`WS12WineSikarugir10.0_6`) and Wine 11 (`WS12WineSikarugir11.0_1`) instruction schedules.
+Because it anchors on the Media Foundation GUIDs rather than fixed surrounding byte signatures, it stays resilient across Wine engine rebuilds.
 
 ## Requirements
 
