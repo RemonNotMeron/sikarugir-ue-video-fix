@@ -40,6 +40,8 @@
 
 ### 套用修復
 
+> 還沒設定好 Sikarugir 與 Steam？請先參考 [Sikarugir Steam 安裝設定指南（英文）](docs/sikarugir-setup.md)。
+
 1. **先完全關閉 Steam**（以及該容器內所有執行中的 Wine 處理程序）。
 2. 下載 `sikarugir_ue_video_fix.py`：
 

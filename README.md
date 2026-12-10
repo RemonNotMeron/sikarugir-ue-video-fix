@@ -40,6 +40,8 @@ In Unreal Engine 4/5 games that play video or animated backgrounds through **Ele
 
 ### Apply the fix
 
+> Haven't set up Sikarugir + Steam yet? Follow the [Sikarugir Steam Setup Guide](docs/sikarugir-setup.md) first.
+
 1. **Quit Steam** (and any running Wine processes in the wrapper).
 2. Download `sikarugir_ue_video_fix.py`:
 
