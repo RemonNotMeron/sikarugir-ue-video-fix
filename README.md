@@ -35,41 +35,39 @@ Because it anchors on the Media Foundation GUIDs rather than fixed surrounding b
 ## Requirements
 
 - macOS with Python 3.10+ (stdlib only — no third-party packages)
-- A Sikarugir `.app` wrapper (defaults to `~/Applications/Sikarugir/Steam.app`)
+- A Sikarugir `.app` wrapper (typically inside `~/Applications/Sikarugir/`)
 
 ## Usage
 
 **Quit Steam / any running Wine processes in the wrapper first.**
 
+Pass the path to your Sikarugir `.app` wrapper (tip: you can drag your `.app` from Finder straight into Terminal after `status` / `apply` / `revert`):
+
 Check current status:
 
 ```bash
-python3 sikarugir_ue_video_fix.py status
+python3 sikarugir_ue_video_fix.py status ~/Applications/Sikarugir/YourWrapper.app
 ```
 
 Preview without modifying files:
 
 ```bash
-python3 sikarugir_ue_video_fix.py apply --dry-run
+python3 sikarugir_ue_video_fix.py apply --dry-run ~/Applications/Sikarugir/YourWrapper.app
 ```
 
 Apply the fix (creates `.orig` backups):
 
 ```bash
-python3 sikarugir_ue_video_fix.py apply
+python3 sikarugir_ue_video_fix.py apply ~/Applications/Sikarugir/YourWrapper.app
 ```
 
 Revert to the original `winegstreamer.dll`:
 
 ```bash
-python3 sikarugir_ue_video_fix.py revert
+python3 sikarugir_ue_video_fix.py revert ~/Applications/Sikarugir/YourWrapper.app
 ```
 
-To target a different wrapper bundle, pass its path as the last argument:
-
-```bash
-python3 sikarugir_ue_video_fix.py apply ~/Applications/Sikarugir/MyGame.app
-```
+> **Tip:** If `~/Applications/Sikarugir/` contains only a single wrapper, you can omit the path and the script will select it automatically. If multiple wrappers exist there, it will list them and ask you to pick one.
 
 ## Caveats
 

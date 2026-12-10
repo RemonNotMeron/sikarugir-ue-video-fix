@@ -212,6 +212,44 @@ class TestSikarugirUeVideoFix(unittest.TestCase):
         with self.assertRaises(fix.PatchError):
             fix.analyze_dll(raw)
 
+    def test_resolve_wrapper_zero_wrappers(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            search_dir = Path(tmp) / "Sikarugir"
+            search_dir.mkdir()
+            with self.assertRaises(fix.PatchError) as ctx:
+                fix.resolve_wrapper(None, "status", search_dir=search_dir)
+            self.assertIn("Pass your wrapper .app path", str(ctx.exception))
+
+    def test_resolve_wrapper_single_ignores_non_sikarugir_app(self) -> None:
+        raw, _ = build_synthetic_pe()
+        with tempfile.TemporaryDirectory() as tmp:
+            search_dir = Path(tmp) / "Sikarugir"
+            custom, _, _ = make_wrapper(search_dir / "MyCustomWrapper.app", raw)
+            (search_dir / "NotSikarugir.app" / "Contents").mkdir(parents=True)
+            self.assertEqual(fix.discover_wrappers(search_dir), [custom])
+            self.assertEqual(fix.resolve_wrapper(None, "apply", search_dir=search_dir), custom)
+
+    def test_resolve_wrapper_multiple_lists_choices(self) -> None:
+        raw, _ = build_synthetic_pe()
+        with tempfile.TemporaryDirectory() as tmp:
+            search_dir = Path(tmp) / "Sikarugir"
+            a, _, _ = make_wrapper(search_dir / "Alpha.app", raw)
+            b, _, _ = make_wrapper(search_dir / "Beta.app", raw)
+            with self.assertRaises(fix.PatchError) as ctx:
+                fix.resolve_wrapper(None, "apply", search_dir=search_dir)
+            msg = str(ctx.exception)
+            self.assertIn(str(a), msg)
+            self.assertIn(str(b), msg)
+
+    def test_resolve_wrapper_explicit_path_bypass_discovery(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            explicit = Path(tmp) / "Elsewhere" / "Game.app"
+            empty_dir = Path(tmp) / "Empty"
+            self.assertEqual(
+                fix.resolve_wrapper(explicit, "status", search_dir=empty_dir),
+                explicit,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

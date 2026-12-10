@@ -24,7 +24,7 @@ import uuid
 from dataclasses import dataclass
 from pathlib import Path
 
-DEFAULT_WRAPPER = Path("~/Applications/Sikarugir/Steam.app").expanduser()
+DEFAULT_WRAPPERS_DIR = Path("~/Applications/Sikarugir").expanduser()
 
 REL_ENGINE_DLL = Path("Contents/SharedSupport/wine/lib/wine/x86_64-windows/winegstreamer.dll")
 REL_PREFIX_DLL = Path("Contents/SharedSupport/prefix/drive_c/windows/system32/winegstreamer.dll")
@@ -333,6 +333,37 @@ def find_running_wrapper_processes(wrapper: Path) -> list[str]:
     return hits
 
 
+def discover_wrappers(search_dir: Path = DEFAULT_WRAPPERS_DIR) -> list[Path]:
+    if not search_dir.is_dir():
+        return []
+    return sorted(p for p in search_dir.glob("*.app") if (p / REL_ENGINE_DLL).is_file())
+
+
+def resolve_wrapper(
+    wrapper: Path | None,
+    command: str,
+    search_dir: Path = DEFAULT_WRAPPERS_DIR,
+) -> Path:
+    if wrapper is not None:
+        return wrapper.expanduser()
+
+    found = discover_wrappers(search_dir)
+    if len(found) == 1:
+        return found[0]
+    if len(found) > 1:
+        listed = "\n  ".join(str(p) for p in found)
+        raise PatchError(
+            f"Multiple Sikarugir wrappers found in {search_dir}; pass the wrapper path explicitly:\n"
+            f"  {listed}\n"
+            f"Example:\n"
+            f'  python3 sikarugir_ue_video_fix.py {command} "{found[0]}"'
+        )
+    raise PatchError(
+        f"No Sikarugir wrappers found in {search_dir}. Pass your wrapper .app path explicitly "
+        "(tip: drag the .app from Finder into Terminal)."
+    )
+
+
 def resolve_targets(wrapper: Path) -> list[tuple[str, Path]]:
     if not wrapper.exists():
         raise PatchError(f"Wrapper not found: {wrapper}")
@@ -505,16 +536,21 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
+    wrapper_help = (
+        "Path to Sikarugir .app wrapper "
+        "(optional if ~/Applications/Sikarugir contains a single wrapper)."
+    )
+
     p_status = sub.add_parser("status", help="Inspect winegstreamer.dll patch state in a Sikarugir wrapper.")
-    p_status.add_argument("wrapper", nargs="?", type=Path, default=DEFAULT_WRAPPER)
+    p_status.add_argument("wrapper", nargs="?", type=Path, default=None, help=wrapper_help)
 
     p_apply = sub.add_parser("apply", help="Apply the winegstreamer.dll fix (with .orig backups).")
-    p_apply.add_argument("wrapper", nargs="?", type=Path, default=DEFAULT_WRAPPER)
+    p_apply.add_argument("wrapper", nargs="?", type=Path, default=None, help=wrapper_help)
     p_apply.add_argument("--dry-run", action="store_true", help="Report planned edits without modifying files.")
     p_apply.add_argument("--force", action="store_true", help="Skip active Wine/Steam process check.")
 
     p_revert = sub.add_parser("revert", help="Restore winegstreamer.dll from .orig backups.")
-    p_revert.add_argument("wrapper", nargs="?", type=Path, default=DEFAULT_WRAPPER)
+    p_revert.add_argument("wrapper", nargs="?", type=Path, default=None, help=wrapper_help)
     p_revert.add_argument("--force", action="store_true", help="Skip active Wine/Steam process check.")
 
     return parser
@@ -522,8 +558,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    wrapper = args.wrapper.expanduser()
     try:
+        wrapper = resolve_wrapper(args.wrapper, args.command)
         if args.command == "status":
             return cmd_status(wrapper)
         if args.command == "apply":
