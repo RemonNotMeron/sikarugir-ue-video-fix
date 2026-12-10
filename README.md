@@ -10,6 +10,13 @@ In Unreal Engine 4/5 games that play video or animated backgrounds through **Ele
 - Scenes waiting on video playback softlock or crash inside `winegstreamer` / `mfplat`.
 - Existing community guides rely on CrossOver + NotProton + MacGameFix (`40-unreal-video.conf`); this tool applies the same underlying `winegstreamer.dll` fix directly to a free Sikarugir wrapper.
 
+| Before | After |
+| --- | --- |
+| ![Before 1](docs/images/before-1.jpg) | ![After 1](docs/images/after-1.jpg) |
+| ![Before 2](docs/images/before-2.jpg) | ![After 2](docs/images/after-2.jpg) |
+| ![Before 3](docs/images/before-3.jpg) | ![After 3](docs/images/after-3.jpg) |
+| ![Before 4](docs/images/before-4.jpg) | ![After 4](docs/images/after-4.jpg) |
+
 ## Tested environment
 
 - **macOS:** 15.8 (build `24H23`), Apple Silicon
