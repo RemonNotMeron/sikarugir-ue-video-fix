@@ -1,5 +1,8 @@
 # Sikarugir & Steam Setup Guide (macOS)
 
+[![English](https://img.shields.io/badge/lang-English-blue.svg)](sikarugir-setup.md)
+[![繁體中文](https://img.shields.io/badge/語言-繁體中文-lightgrey.svg)](sikarugir-setup.zh-TW.md)
+
 Step-by-step walkthrough to install [Sikarugir](https://github.com/Sikarugir-App/Sikarugir), create a Wine wrapper with Steam, and prepare it for [sikarugir-ue-video-fix](../README.md).
 
 ---

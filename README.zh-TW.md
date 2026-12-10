@@ -34,13 +34,13 @@
 
 - macOS 搭配 Python 3.10+（僅使用標準函式庫，無需任何第三方套件）
 - 一個 Sikarugir `.app` 容器（通常位於 `~/Applications/Sikarugir/`）
-  - 第一次使用 Sikarugir？請先參考 [Sikarugir Steam 安裝設定指南（英文）](docs/sikarugir-setup.md)。
+  - 第一次使用 Sikarugir？請先參考 [Sikarugir Steam 安裝設定指南](docs/sikarugir-setup.zh-TW.md)。
 
 ## 使用方式
 
 ### 套用修復
 
-> 還沒設定好 Sikarugir 與 Steam？請先參考 [Sikarugir Steam 安裝設定指南（英文）](docs/sikarugir-setup.md)。
+> 還沒設定好 Sikarugir 與 Steam？請先參考 [Sikarugir Steam 安裝設定指南](docs/sikarugir-setup.zh-TW.md)。
 
 1. **先完全關閉 Steam**（以及該容器內所有執行中的 Wine 處理程序）。
 2. 下載 `sikarugir_ue_video_fix.py`：
