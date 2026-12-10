@@ -3,7 +3,9 @@
 [![English](https://img.shields.io/badge/lang-English-blue.svg)](README.md)
 [![繁體中文](https://img.shields.io/badge/語言-繁體中文-lightgrey.svg)](README.zh-TW.md)
 
-Reversible fix for Unreal Engine 4/5 **ElectraPlayer** black/green videos and softlocks in [Sikarugir](https://github.com/Sikarugir-App/Sikarugir) Wine wrappers on Apple Silicon Macs — without needing CrossOver or NotProton. *Disclaimer: This fix is made with AI, and tested only for functionality under [listed environment](#tested-environment) , so use at your own risk.*
+Reversible fix for Unreal Engine 4/5 **ElectraPlayer** black/green videos and softlocks in [Sikarugir](https://github.com/Sikarugir-App/Sikarugir) Wine wrappers on Apple Silicon Macs — without needing CrossOver or NotProton. 
+
+*Disclaimer: This fix is made with AI, and tested only for functionality under [listed environment](#tested-environment) , so use at your own risk.*
 
 ## What problem it solves
 
@@ -56,11 +58,11 @@ python3 sikarugir_ue_video_fix.py apply ~/Applications/Sikarugir/YourWrapper.app
 
 ### Other commands (optional)
 
-| Goal | Command |
-| --- | --- |
-| Undo / restore original `winegstreamer.dll` | `python3 sikarugir_ue_video_fix.py revert ~/Applications/Sikarugir/YourWrapper.app` |
-| Check whether a wrapper is patched | `python3 sikarugir_ue_video_fix.py status ~/Applications/Sikarugir/YourWrapper.app` |
-| Preview changes without modifying files | `python3 sikarugir_ue_video_fix.py apply --dry-run ~/Applications/Sikarugir/YourWrapper.app` |
+| Goal                                        | Command                                                                                      |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Undo / restore original `winegstreamer.dll` | `python3 sikarugir_ue_video_fix.py revert ~/Applications/Sikarugir/YourWrapper.app`          |
+| Check whether a wrapper is patched          | `python3 sikarugir_ue_video_fix.py status ~/Applications/Sikarugir/YourWrapper.app`          |
+| Preview changes without modifying files     | `python3 sikarugir_ue_video_fix.py apply --dry-run ~/Applications/Sikarugir/YourWrapper.app` |
 
 ## Caveats
 
