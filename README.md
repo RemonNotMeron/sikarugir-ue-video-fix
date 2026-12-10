@@ -34,6 +34,7 @@ In Unreal Engine 4/5 games that play video or animated backgrounds through **Ele
 
 - macOS with Python 3.10+ (stdlib only — no third-party packages)
 - A Sikarugir `.app` wrapper (typically inside `~/Applications/Sikarugir/`)
+  - New to Sikarugir? Follow the [Sikarugir Steam Setup Guide](docs/sikarugir-setup.md) first.
 
 ## Usage
 

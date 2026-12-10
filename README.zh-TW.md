@@ -34,6 +34,7 @@
 
 - macOS 搭配 Python 3.10+（僅使用標準函式庫，無需任何第三方套件）
 - 一個 Sikarugir `.app` 容器（通常位於 `~/Applications/Sikarugir/`）
+  - 第一次使用 Sikarugir？請先參考 [Sikarugir Steam 安裝設定指南（英文）](docs/sikarugir-setup.md)。
 
 ## 使用方式
 
