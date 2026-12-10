@@ -3,7 +3,9 @@
 [![English](https://img.shields.io/badge/lang-English-lightgrey.svg)](README.md)
 [![繁體中文](https://img.shields.io/badge/語言-繁體中文-blue.svg)](README.zh-TW.md)
 
-針對 Apple Silicon Mac 上 [Sikarugir](https://github.com/Sikarugir-App/Sikarugir) Wine 容器的可還原修復工具，解決 Unreal Engine 4/5 **ElectraPlayer** 影片黑畫面／綠畫面與卡死問題——無需付費購買 CrossOver 或安裝 NotProton。*免責聲明：此修復工具由 AI 協助製作，僅於下列[測試環境](#測試環境)驗證過功能，使用風險請自行承擔。*
+針對 Apple Silicon Mac 上 [Sikarugir](https://github.com/Sikarugir-App/Sikarugir) Wine 容器的可還原修復工具，解決 Unreal Engine 4/5 **ElectraPlayer** 影片黑畫面／綠畫面與卡死問題——無需付費購買 CrossOver 或安裝 NotProton。
+
+*免責聲明：此修復工具由 AI 協助製作，僅於下列[測試環境](#測試環境)驗證過功能，使用風險請自行承擔。*
 
 ## 解決的問題
 
