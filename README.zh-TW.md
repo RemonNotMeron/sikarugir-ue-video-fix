@@ -32,7 +32,7 @@
 
 ## 系統需求
 
-- macOS 搭配 Python 3.10+（僅使用標準函式庫，無需任何第三方套件）
+- macOS 搭配 Python 3.9+（僅使用標準函式庫——安裝 Homebrew 時附帶的 macOS 內建 Xcode Command Line Tools Python 即可直接執行）
 - 一個 Sikarugir `.app` 容器（通常位於 `~/Applications/Sikarugir/`）
   - 第一次使用 Sikarugir？請先參考 [Sikarugir Steam 安裝設定指南](docs/sikarugir-setup.zh-TW.md)。
 

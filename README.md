@@ -32,7 +32,7 @@ In Unreal Engine 4/5 games that play video or animated backgrounds through **Ele
 
 ## Requirements
 
-- macOS with Python 3.10+ (stdlib only — no third-party packages)
+- macOS with Python 3.9+ (stdlib only — works out of the box with macOS's built-in Xcode Command Line Tools Python installed alongside Homebrew)
 - A Sikarugir `.app` wrapper (typically inside `~/Applications/Sikarugir/`)
   - New to Sikarugir? Follow the [Sikarugir Steam Setup Guide](docs/sikarugir-setup.md) first.
 
