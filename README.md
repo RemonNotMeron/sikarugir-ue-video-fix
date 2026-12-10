@@ -2,7 +2,7 @@
 
 Reversible fix for Unreal Engine 4/5 **ElectraPlayer** black/green videos and softlocks in [Sikarugir](https://github.com/Sikarugir-App/Sikarugir) Wine wrappers on Apple Silicon Macs — without needing CrossOver or NotProton.
 
-Tested in-game on **PUKEY GODDESS SHOT TRICK / Drunken Goddess Reflux** (`WS12WineSikarugir10.0_6`, DXMT) and verified at the binary level on `WS12WineSikarugir11.0_1`.
+Tested in-game on **PUKEY GODDESS SHOT TRICK **(`WS12WineSikarugir10.0_6`, DXMT).
 
 ## How it works
 
